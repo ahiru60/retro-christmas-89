@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RETRO CHRISTMAS '89 // Cozy Holiday Wish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D WebGL Canvas Container -->
+  <div id="scene-container"></div>
+
+  <!-- Optional Retro CRT Scanline & Vignette Overlay -->
+  <div id="crt-overlay" class="crt-overlay"></div>
+
+  <!-- VHS Boot / Welcome Splash Screen -->
+  <div id="splash-screen" class="splash-screen">
+    <div class="vhs-box">
+      <div class="vhs-header">
+        <span class="rec-dot"></span>
+        <span>PLAY ▶ SP // DEC 25, 1989 // HOLIDAY SPECIAL</span>
+        <span class="tape-counter">00:12:25</span>
+      </div>
+      <div class="vhs-content">
+        <div class="retro-badge">★ HOLIDAY BROADCAST EDITION ★</div>
+        <h1 class="splash-title">MERRY CHRISTMAS<br /><span>RETRO '89 EDITION</span></h1>
+        <p id="splash-personalized" class="splash-subtitle">
+          Step inside our cozy 80s/90s Christmas living room.<br />
+          Warm lights, a glowing CRT TV, a nostalgic synth ballad &amp; holiday cheer await.
+        </p>
+        <button id="enter-btn" class="retro-btn primary-btn">
+          ▶ ENTER &amp; PLAY MUSIC
+        </button>
+        <div class="splash-hints">
+          <span>🖱️ Drag to look around</span>
+          <span>•</span>
+          <span>📺 Click TV to switch channels</span>
+          <span>•</span>
+          <span>💌 Send a custom wish</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top HUD Bar -->
+  <header id="hud-top" class="hud-top hidden">
+    <div class="hud-brand">
+      <span class="led-indicator"></span>
+      <div>
+        <div class="brand-title">CHRISTMAS '89 // RETRO</div>
+        <div id="hud-wish-preview" class="brand-sub">WISHING YOU WARMTH &amp; JOY</div>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <button id="btn-wish-modal" class="retro-btn accent-btn" title="Write & share a Christmas wish">
+        💌 WRITE A WISH
+      </button>
+      <button id="btn-crt-toggle" class="retro-btn small-btn active" title="Toggle CRT scanlines">
+        CRT: ON
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Personalized Greeting Banner (when opened via shared link or custom wish) -->
+  <div id="wish-banner" class="wish-banner hidden">
+    <button id="close-banner" class="banner-close" aria-label="Close greeting">✕</button>
+    <div class="banner-tag">★ INCOMING HOLIDAY TRANSMISSION ★</div>
+    <div id="banner-to" class="banner-to">TO: DEAR FRIEND</div>
+    <p id="banner-msg" class="banner-msg">
+      May your holidays be filled with warm retro lights, joyful memories, and endless hope!
+    </p>
+    <div id="banner-from" class="banner-from">— FROM: RETRO '89</div>
+  </div>
+
+  <!-- Bottom HUD: Camera Controls & Retro Cassette Music Player -->
+  <footer id="hud-bottom" class="hud-bottom hidden">
+    <!-- Camera & Interaction Controls -->
+    <div class="control-deck">
+      <div class="deck-label">CAMERA CAM-01</div>
+      <div class="cam-buttons">
+        <button class="cam-btn active" data-cam="overview">🏠 ROOM</button>
+        <button class="cam-btn" data-cam="tree">🎄 TREE</button>
+        <button class="cam-btn" data-cam="tv">📺 CRT TV</button>
+        <button class="cam-btn" data-cam="couch">🛋️ COUCH</button>
+        <button class="cam-btn" data-cam="door">💡 CORNER</button>
+      </div>
+      <div class="extra-actions">
+        <button id="btn-channel" class="retro-btn small-btn">📺 CH: <span id="channel-num">01</span></button>
+        <button id="btn-lights" class="retro-btn small-btn">✨ LIGHTS: WARM</button>
+      </div>
+    </div>
+
+    <!-- Retro Cassette Deck Music Player -->
+    <div class="cassette-deck">
+      <div class="cassette-top">
+        <div class="track-info">
+          <div class="track-badge">SIDE A • YOUTUBE AUDIO</div>
+          <div class="track-title" id="track-title">RETROGRADE — VIRGIL ARLES</div>
+          <div class="track-section" id="track-section">READY TO PLAY</div>
+        </div>
+        <canvas id="visualizer" width="130" height="36"></canvas>
+      </div>
+      <div class="cassette-controls">
+        <button id="btn-play-pause" class="retro-btn small-btn primary-btn">⏸ PAUSE</button>
+        <label class="vol-control">
+          <span>VOL</span>
+          <input type="range" id="volume-slider" min="0" max="1" step="0.02" value="0.85" />
+        </label>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Christmas Wish Modal -->
+  <div id="wish-modal" class="modal-backdrop hidden">
+    <div class="modal-window">
+      <div class="modal-header">
+        <span>💌 RETRO '89 HOLIDAY WISH TRANSMITTER</span>
+        <button id="btn-close-modal" class="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          Customize the Christmas wish shown on the 3D CRT Television and generate a shareable retro holiday link!
+        </p>
+
+        <div class="form-row">
+          <label for="input-to">TO (RECIPIENT)</label>
+          <input type="text" id="input-to" maxlength="36" placeholder="e.g. Alex & Family" />
+        </div>
+
+        <div class="form-row">
+          <label for="input-from">FROM (YOUR NAME)</label>
+          <input type="text" id="input-from" maxlength="36" placeholder="e.g. Adithya" />
+        </div>
+
+        <div class="form-row">
+          <label for="input-msg">CHRISTMAS WISH MESSAGE</label>
+          <textarea id="input-msg" rows="3" maxlength="160" placeholder="Wishing you a cozy, joyful, and unforgettable Christmas!"></textarea>
+        </div>
+
+        <div class="preset-wishes">
+          <span class="preset-label">QUICK PRESETS:</span>
+          <button type="button" class="preset-chip" data-msg="May your Christmas glow brighter than a 1989 CRT and feel warmer than a room full of fairy lights!">Warm Retro</button>
+          <button type="button" class="preset-chip" data-msg="Sending you nostalgic vibes, endless joy, and a magical New Year ahead. Merry Christmas!">Nostalgic Joy</button>
+          <button type="button" class="preset-chip" data-msg="Even in the wildest winter storm, may love, music, and laughter keep your heart cozy. Happy Holidays!">Cozy Shelter</button>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-apply-wish" class="retro-btn primary-btn">📺 DISPLAY ON CRT TV</button>
+          <button id="btn-copy-link" class="retro-btn accent-btn">🔗 COPY SHARE LINK</button>
+        </div>
+        <div id="copy-feedback" class="copy-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
