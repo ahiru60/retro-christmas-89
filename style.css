@@ -21,11 +21,13 @@
 html, body {
   width: 100%;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
   background: var(--bg-dark);
   color: var(--text-main);
   font-family: 'Space Mono', monospace;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 #scene-container {
@@ -33,6 +35,7 @@ html, body {
   inset: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   z-index: 1;
 }
 
@@ -41,6 +44,7 @@ html, body {
   width: 100%;
   height: 100%;
   cursor: grab;
+  touch-action: none;
 }
 
 #scene-container canvas:active {
@@ -627,11 +631,180 @@ html, body {
 }
 
 @media (max-width: 720px) {
+  /* Splash screen */
+  .splash-screen {
+    padding: 12px;
+    align-items: center;
+  }
+  .vhs-box {
+    max-height: 92dvh;
+    overflow-y: auto;
+  }
+  .vhs-header {
+    padding: 8px 12px;
+    font-size: 0.95rem;
+  }
+  .vhs-content {
+    padding: 20px 16px;
+  }
+  .retro-badge {
+    font-size: 0.62rem;
+    margin-bottom: 12px;
+  }
+  .splash-title {
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+  }
+  .splash-subtitle {
+    font-size: 1.18rem;
+    margin-bottom: 18px;
+  }
+  .primary-btn {
+    width: 100%;
+    padding: 13px 16px;
+    font-size: 0.8rem;
+  }
+  .splash-hints {
+    margin-top: 14px;
+    font-size: 0.65rem;
+    gap: 6px;
+  }
+
+  /* Top HUD */
+  .hud-top {
+    top: calc(8px + env(safe-area-inset-top));
+    left: 8px;
+    right: 8px;
+    gap: 6px;
+  }
+  .hud-brand {
+    padding: 6px 9px;
+    min-width: 0;
+    flex: 1;
+  }
+  .brand-title {
+    font-size: 0.52rem;
+    letter-spacing: 0.4px;
+  }
+  .brand-sub {
+    font-size: 0.88rem;
+    max-width: 150px;
+  }
+  .hud-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .hud-actions .retro-btn {
+    padding: 6px 9px;
+    font-size: 0.64rem;
+  }
+
+  /* Wish Banner */
+  .wish-banner {
+    top: calc(62px + env(safe-area-inset-top));
+    width: calc(100vw - 20px);
+    padding: 12px 14px;
+  }
+  .banner-to {
+    font-size: 0.65rem;
+  }
+  .banner-msg {
+    font-size: 1.2rem;
+  }
+
+  /* Bottom HUD — compact mobile stack so 3D scene stays huge! */
   .hud-bottom {
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    left: 8px;
+    right: 8px;
     flex-direction: column;
     align-items: stretch;
+    gap: 6px;
   }
+  .control-deck {
+    padding: 7px 8px;
+  }
+  .deck-label {
+    display: none;
+  }
+  .cam-buttons {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-bottom: 6px;
+    gap: 5px;
+    padding-bottom: 2px;
+  }
+  .cam-buttons::-webkit-scrollbar {
+    display: none;
+  }
+  .cam-btn {
+    flex: 0 0 auto;
+    padding: 6px 9px;
+    font-size: 0.64rem;
+    white-space: nowrap;
+  }
+  .extra-actions {
+    gap: 6px;
+  }
+  .extra-actions .small-btn {
+    flex: 1;
+    padding: 5px 8px;
+    font-size: 0.64rem;
+    text-align: center;
+  }
+
+  /* Compact Mobile Cassette Deck */
   .cassette-deck {
     min-width: unset;
+    padding: 7px 10px;
+  }
+  .cassette-top {
+    margin-bottom: 6px;
+    gap: 8px;
+  }
+  .track-badge {
+    display: none;
+  }
+  .track-title {
+    font-size: 1.02rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 185px;
+  }
+  .track-section {
+    font-size: 0.56rem;
+  }
+  #visualizer {
+    width: 96px;
+    height: 28px;
+  }
+  .cassette-controls {
+    gap: 8px;
+  }
+  .cassette-controls .small-btn {
+    padding: 5px 10px;
+    font-size: 0.66rem;
+  }
+  .vol-control input[type="range"] {
+    width: 82px;
+  }
+
+  /* Wish Modal — prevent iOS zoom & support small viewports */
+  .modal-window {
+    max-height: 90dvh;
+    overflow-y: auto;
+  }
+  .modal-body {
+    padding: 14px;
+  }
+  .form-row input,
+  .form-row textarea {
+    font-size: 16px;
+  }
+  .modal-actions {
+    flex-direction: column;
   }
 }

@@ -62,6 +62,13 @@ export class BunkerScene {
     this.container.appendChild(this.renderer.domElement);
   }
 
+  getResponsiveFov(aspect) {
+    // Widen vertical FOV on portrait mobile screens so sofa, tree, and CRT TV stay framed
+    if (aspect < 0.75) return 80;
+    if (aspect < 1.0) return 70;
+    return 56;
+  }
+
   initSceneAndCamera() {
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0x070d11);
@@ -75,7 +82,7 @@ export class BunkerScene {
     pmrem.dispose();
 
     const aspect = this.container.clientWidth / this.container.clientHeight;
-    this.camera = new THREE.PerspectiveCamera(56, aspect, 0.1, 40);
+    this.camera = new THREE.PerspectiveCamera(this.getResponsiveFov(aspect), aspect, 0.1, 40);
     this.camera.position.copy(CAMERA_PRESETS.overview.pos);
 
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
@@ -780,7 +787,9 @@ export class BunkerScene {
   onResize() {
     const w = this.container.clientWidth;
     const h = this.container.clientHeight;
-    this.camera.aspect = w / h;
+    const aspect = w / Math.max(h, 1);
+    this.camera.fov = this.getResponsiveFov(aspect);
+    this.camera.aspect = aspect;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
     this.composer.setSize(w, h);
