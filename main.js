@@ -21,6 +21,8 @@ const bannerFrom = document.getElementById('banner-from');
 const closeBannerBtn = document.getElementById('close-banner');
 
 const btnWishModal = document.getElementById('btn-wish-modal');
+const btnMobileAudio = document.getElementById('btn-mobile-audio');
+const btnMobileDrawer = document.getElementById('btn-mobile-drawer');
 const btnCrtToggle = document.getElementById('btn-crt-toggle');
 const btnChannel = document.getElementById('btn-channel');
 const channelNumEl = document.getElementById('channel-num');
@@ -92,6 +94,7 @@ music.onSectionChange = (sectionName) => {
 
 music.onPlayStateChange = (playing) => {
   btnPlayPause.textContent = playing ? '⏸ PAUSE' : '▶ PLAY';
+  if (btnMobileAudio) btnMobileAudio.textContent = playing ? '⏸' : '▶';
 };
 
 const freqData = new Uint8Array(32);
@@ -123,14 +126,33 @@ enterBtn.addEventListener('click', () => {
   splashScreen.classList.add('fade-out');
   hudTop.classList.remove('hidden');
   hudBottom.classList.remove('hidden');
+  if (btnMobileDrawer) btnMobileDrawer.classList.remove('hidden');
 
   music.start();
   btnPlayPause.textContent = '⏸ PAUSE';
+  if (btnMobileAudio) btnMobileAudio.textContent = '⏸';
 
   if (hasCustomUrlWish) {
     wishBanner.classList.remove('hidden');
   }
 });
+
+// --- Mobile Drawer & Quick Audio Controls ---
+if (btnMobileDrawer) {
+  btnMobileDrawer.addEventListener('click', () => {
+    const collapsed = hudBottom.classList.toggle('mobile-collapsed');
+    btnMobileDrawer.textContent = collapsed ? '▲ CONTROLS' : '▼ HIDE';
+    btnMobileDrawer.setAttribute('aria-expanded', String(!collapsed));
+  });
+}
+
+if (btnMobileAudio) {
+  btnMobileAudio.addEventListener('click', () => {
+    const playing = music.toggle();
+    btnPlayPause.textContent = playing ? '⏸ PAUSE' : '▶ PLAY';
+    btnMobileAudio.textContent = playing ? '⏸' : '▶';
+  });
+}
 
 // --- Audio Controls ---
 btnPlayPause.addEventListener('click', () => {

@@ -64,8 +64,9 @@
     </div>
 
     <div class="hud-actions">
+      <button id="btn-mobile-audio" class="retro-btn small-btn mobile-only" title="Play / Pause music">⏸</button>
       <button id="btn-wish-modal" class="retro-btn accent-btn" title="Write & share a Christmas wish">
-        💌 WRITE A WISH
+        <span class="btn-icon">💌</span><span class="btn-label"> WRITE A WISH</span>
       </button>
       <button id="btn-crt-toggle" class="retro-btn small-btn active" title="Toggle CRT scanlines">
         CRT: ON
@@ -84,8 +85,13 @@
     <div id="banner-from" class="banner-from">— FROM: RETRO '89</div>
   </div>
 
+  <!-- Mobile Drawer Toggle Pill (hidden on desktop) -->
+  <button id="btn-mobile-drawer" class="mobile-drawer-toggle hidden" aria-expanded="false">
+    ▲ CONTROLS
+  </button>
+
   <!-- Bottom HUD: Camera Controls & Retro Cassette Music Player -->
-  <footer id="hud-bottom" class="hud-bottom hidden">
+  <footer id="hud-bottom" class="hud-bottom hidden mobile-collapsed">
     <!-- Camera & Interaction Controls -->
     <div class="control-deck">
       <div class="deck-label">CAMERA CAM-01</div>
